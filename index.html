@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+    <title>Bulb</title>
+ <style>
+        body{
+            background-image:linear-gradient(120deg, #8fd3f4, #84fab0);
+        }
+
+        .heading{
+            text-align:center;
+            margin-top:80px;
+        }
+
+        .bulb-container{
+            width:fit-content;
+            border:1px solid black;
+            margin:auto;
+            border-radius:20px;
+        }
+
+        .image-bulb{
+            height:250px;
+            margin:20px;
+        }
+
+        .btn{
+            border:none;
+            background-color:#85c4c4;
+        }
+
+        .btn1{
+            border:none;
+            background-color:#ff4d4d;
+        }
+
+        .btn-container{
+            display:flex;
+            justify-content:space-around;
+            margin:20px auto;
+        }
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial, sans-serif;
+        }
+
+        .main-container{
+            background-color:#f8f8cc;
+            width:300px;
+            padding:20px;
+            margin:100px auto;
+            border-radius:5px;
+            box-shadow:0 0 10px #8a8a8a;
+        }
+
+        .input-container{
+            background-color:whitesmoke;
+            padding:10px;
+            border-radius:5px;
+            display:flex;
+        }
+
+        .user-input{
+            border:none;
+            width:250px;
+            font-size:14px;
+            background-color:#f8f8cc;
+            color:#000000;
+        }
+
+        .user-input:focus{
+            outline:none;
+        }
+
+        .view-icon{
+            width:30px;
+            height:30px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="heading">Bulb Toggle</h1>
+
+    <div class="bulb-container">
+        <img src="bulb.jpg" alt="off" id="bulb" class="image-bulb">
+
+        <div class="btn-container">
+            <button class="btn" onclick="switchBulb('on')">ON</button>
+            <button class="btn1" type="button" onclick="switchBulb('off')">OFF</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="input-container">
+            <input type="password" id="user-input" placeholder="Enter Password" class="user-input">
+            <img src="hide.png" id="view" alt="view" class="view-icon" onclick="handleEyeClick()">
+        </div>
+    </div>
+
+    <script>
+        const bulbElement = document.getElementById("bulb");
+
+        function switchBulb(state){
+            if(state === "on"){
+                bulbElement.src = "on.jpg";
+            }
+            else{
+                bulbElement.src = "off.jpg";
+            }
+        }
+
+        function handleEyeClick(){
+            const inputElement = document.getElementById("user-input");
+            const viewElement = document.getElementById("view");
+
+            if(inputElement.type === "password"){
+                inputElement.type = "text";
+                viewElement.src = "view.png";
+            }
+            else{
+                inputElement.type = "password";
+                viewElement.src = "hide.png";
+            }
+        }
+    </script>
+
+</body>
+</html>
